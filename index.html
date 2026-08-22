@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Muskan | Premium Salon Ballia</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --black:#080709;
+    --dark:#111014;
+    --gold:#d8a85b;
+    --gold2:#f4d18c;
+    --cream:#fff8ed;
+    --gray:#aaa5a0;
+    --white:#ffffff;
+}
+
+body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+section{
+    padding:100px 7%;
+}
+
+.container{
+    max-width:1250px;
+    margin:auto;
+}
+
+/* LOADER */
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:#080709;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation:hideLoader 1s forwards 2.2s;
+}
+
+.loader-box{
+    text-align:center;
+}
+
+.loader-logo{
+    font-family:'Cormorant Garamond';
+    font-size:55px;
+    color:var(--gold2);
+    letter-spacing:5px;
+    animation:pulse 1.2s infinite;
+}
+
+.loader p{
+    color:#aaa;
+    letter-spacing:5px;
+    font-size:11px;
+}
+
+@keyframes pulse{
+    50%{
+        opacity:.35;
+        transform:scale(.96);
+    }
+}
+
+@keyframes hideLoader{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* PARTICLES */
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:var(--gold);
+    border-radius:50%;
+    opacity:.35;
+    animation:float 8s infinite ease-in-out;
+}
+
+.particle:nth-child(1){
+    left:10%;
+    top:20%;
+    animation-delay:0s;
+}
+
+.particle:nth-child(2){
+    left:80%;
+    top:15%;
+    animation-delay:2s;
+}
+
+.particle:nth-child(3){
+    left:65%;
+    top:70%;
+    animation-delay:1s;
+}
+
+.particle:nth-child(4){
+    left:25%;
+    top:80%;
+    animation-delay:3s;
+}
+
+.particle:nth-child(5){
+    left:50%;
+    top:40%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-60px);
+    }
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    padding:18px 7%;
+    background:rgba(8,7,9,.72);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(216,168,91,.12);
+}
+
+.nav{
+    max-width:1300px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-family:'Cormorant Garamond';
+    font-size:31px;
+    color:var(--gold2);
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.logo span{
+    display:block;
+    font-family:'Poppins';
+    font-size:8px;
+    letter-spacing:4px;
+    color:#aaa;
+    text-align:center;
+}
+
+.nav-links{
+    display:flex;
+    gap:32px;
+    align-items:center;
+}
+
+.nav-links a{
+    font-size:13px;
+    color:#ddd;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--gold2);
+}
+
+.nav-btn{
+    padding:11px 20px;
+    border:1px solid var(--gold);
+    color:var(--gold2)!important;
+    border-radius:30px;
+}
+
+.menu{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:var(--gold2);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(
+        circle at 75% 50%,
+        rgba(216,168,91,.18),
+        transparent 30%
+    ),
+    linear-gradient(120deg,#080709,#161116);
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:550px;
+    height:550px;
+    border:1px solid rgba(216,168,91,.2);
+    border-radius:50%;
+    right:-150px;
+    top:20%;
+    animation:rotate 20s linear infinite;
+}
+
+@keyframes rotate{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:720px;
+}
+
+.small-title{
+    color:var(--gold2);
+    letter-spacing:6px;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:'Cormorant Garamond';
+    font-size:clamp(65px,9vw,125px);
+    line-height:.82;
+    font-weight:500;
+}
+
+.hero h1 span{
+    color:var(--gold2);
+    font-style:italic;
+}
+
+.hero-description{
+    margin:30px 0;
+    max-width:570px;
+    color:#aaa;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 27px;
+    border-radius:40px;
+    font-size:13px;
+    font-weight:600;
+    transition:.4s;
+    display:inline-block;
+}
+
+.btn-gold{
+    background:linear-gradient(135deg,#d39b45,#f5d28c);
+    color:#15100b;
+}
+
+.btn-gold:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(216,168,91,.25);
+}
+
+.btn-outline{
+    border:1px solid #66533a;
+    color:#ddd;
+}
+
+.btn-outline:hover{
+    border-color:var(--gold);
+    color:var(--gold2);
+}
+
+/* RATING */
+
+.rating-card{
+    position:absolute;
+    right:9%;
+    bottom:14%;
+    background:rgba(20,18,20,.85);
+    border:1px solid rgba(216,168,91,.25);
+    padding:20px 28px;
+    border-radius:18px;
+    backdrop-filter:blur(10px);
+    animation:cardFloat 4s infinite ease-in-out;
+}
+
+@keyframes cardFloat{
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+.stars{
+    color:#ffd26a;
+    letter-spacing:3px;
+}
+
+.rating-number{
+    font-size:32px;
+    font-weight:700;
+}
+
+.rating-card small{
+    color:#999;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title span{
+    color:var(--gold2);
+    font-size:11px;
+    letter-spacing:5px;
+}
+
+.section-title h2{
+    font-family:'Cormorant Garamond';
+    font-size:62px;
+    font-weight:500;
+    margin-top:8px;
+}
+
+.section-title p{
+    color:#888;
+    max-width:600px;
+    margin:10px auto;
+}
+
+/* SERVICES */
+
+.services{
+    background:#0d0b0e;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.service{
+    padding:35px;
+    min-height:270px;
+    border:1px solid #272126;
+    background:linear-gradient(145deg,#151217,#0e0c10);
+    transition:.5s;
+    position:relative;
+    overflow:hidden;
+}
+
+.service::after{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    background:rgba(216,168,91,.08);
+    border-radius:50%;
+    right:-40px;
+    bottom:-40px;
+    transition:.5s;
+}
+
+.service:hover{
+    transform:translateY(-10px);
+    border-color:rgba(216,168,91,.5);
+}
+
+.service:hover::after{
+    transform:scale(2.5);
+}
+
+.service-icon{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.service h3{
+    font-family:'Cormorant Garamond';
+    font-size:30px;
+    color:var(--gold2);
+}
+
+.service p{
+    color:#888;
+    line-height:1.7;
+    margin:12px 0;
+    font-size:13px;
+}
+
+.price{
+    color:#eee;
+    font-weight:600;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.about-image{
+    height:600px;
+    position:relative;
+    overflow:hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55)),
+    url("m1.webp")
+    center/cover;
+}
+
+.about-image::after{
+    content:"MUSKAN";
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    font-family:'Cormorant Garamond';
+    font-size:45px;
+    color:white;
+    letter-spacing:3px;
+}
+
+.about-text span{
+    color:var(--gold2);
+    letter-spacing:4px;
+    font-size:11px;
+}
+
+.about-text h2{
+    font-family:'Cormorant Garamond';
+    font-size:65px;
+    font-weight:500;
+    line-height:1;
+    margin:15px 0 25px;
+}
+
+.about-text p{
+    color:#999;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.stats{
+    display:flex;
+    gap:45px;
+    margin-top:35px;
+}
+
+.stat h3{
+    color:var(--gold2);
+    font-size:30px;
+}
+
+.stat p{
+    font-size:11px;
+}
+
+/* GALLERY */
+
+.gallery{
+    background:#0d0b0e;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.gallery-item{
+    height:280px;
+    overflow:hidden;
+    position:relative;
+}
+
+.gallery-item:first-child{
+    grid-column:span 2;
+    grid-row:span 2;
+    height:572px;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.1);
+}
+
+.gallery-item::after{
+    content:"View";
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.4);
+    opacity:0;
+    transition:.4s;
+    color:white;
+    letter-spacing:3px;
+}
+
+.gallery-item:hover::after{
+    opacity:1;
+}
+
+/* REVIEWS */
+
+.review-box{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+    padding:55px 30px;
+    border:1px solid #2a2329;
+    background:linear-gradient(145deg,#151217,#0c0a0d);
+}
+
+.big-rating{
+    font-family:'Cormorant Garamond';
+    font-size:100px;
+    color:var(--gold2);
+    line-height:1;
+}
+
+.review-box .stars{
+    font-size:22px;
+    margin:10px;
+}
+
+.review-box p{
+    color:#999;
+    line-height:1.8;
+    max-width:650px;
+    margin:20px auto;
+}
+
+.review-count{
+    color:#777;
+    font-size:12px;
+}
+
+/* BOOKING */
+
+.booking{
+    background:
+    radial-gradient(
+        circle at center,
+        rgba(216,168,91,.12),
+        transparent 40%
+    ),
+    #0b090b;
+}
+
+.booking-container{
+    max-width:950px;
+    margin:auto;
+    padding:50px;
+    border:1px solid #2d252b;
+    background:rgba(18,15,18,.8);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.input{
+    width:100%;
+    padding:16px;
+    background:#0c0a0d;
+    border:1px solid #302a2f;
+    color:white;
+    outline:none;
+    border-radius:4px;
+}
+
+.input:focus{
+    border-color:var(--gold);
+}
+
+textarea.input{
+    height:130px;
+    resize:none;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.booking button{
+    border:0;
+    cursor:pointer;
+}
+
+/* CONTACT */
+
+.contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+}
+
+.contact-card{
+    padding:40px;
+    border:1px solid #2a2329;
+    background:#100e11;
+}
+
+.contact-card h3{
+    font-family:'Cormorant Garamond';
+    color:var(--gold2);
+    font-size:35px;
+    margin-bottom:25px;
+}
+
+.contact-item{
+    display:flex;
+    gap:18px;
+    margin:22px 0;
+    color:#aaa;
+}
+
+.contact-item strong{
+    color:white;
+    display:block;
+    margin-bottom:4px;
+}
+
+.map{
+    min-height:390px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.7)),
+    url("m6.webp")
+    center/cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.map span{
+    background:#080709;
+    border:1px solid var(--gold);
+    padding:18px 28px;
+    border-radius:40px;
+    color:var(--gold2);
+}
+
+/* FOOTER */
+
+footer{
+    padding:45px 7%;
+    background:#070608;
+    border-top:1px solid #211c20;
+    text-align:center;
+}
+
+.footer-logo{
+    font-family:'Cormorant Garamond';
+    font-size:40px;
+    color:var(--gold2);
+}
+
+footer p{
+    color:#666;
+    font-size:12px;
+    margin-top:10px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:60px;
+    height:60px;
+    background:#25d366;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    z-index:900;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+    animation:whatsappPulse 2s infinite;
+}
+
+@keyframes whatsappPulse{
+    0%,100%{
+        box-shadow:0 0 0 0 rgba(37,211,102,.4);
+    }
+
+    50%{
+        box-shadow:0 0 0 14px rgba(37,211,102,0);
+    }
+}
+
+/* SCROLL TOP */
+
+.top{
+    position:fixed;
+    right:25px;
+    bottom:100px;
+    width:40px;
+    height:40px;
+    border:1px solid var(--gold);
+    color:var(--gold2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    z-index:800;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:#0d0b0e;
+        flex-direction:column;
+        padding:30px;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .rating-card{
+        position:relative;
+        right:auto;
+        bottom:auto;
+        margin-top:40px;
+        width:max-content;
+    }
+
+    .hero{
+        padding-top:130px;
+        padding-bottom:70px;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .about,
+    .contact{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery-item:first-child{
+        grid-column:span 2;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:75px 5%;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+
+    .hero h1{
+        font-size:65px;
+    }
+
+    .section-title h2{
+        font-size:48px;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery-item{
+        height:190px;
+    }
+
+    .gallery-item:first-child{
+        height:390px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+
+    .booking-container{
+        padding:25px;
+    }
+
+    .about-image{
+        height:430px;
+    }
+
+    .about-text h2{
+        font-size:50px;
+    }
+
+    .stats{
+        gap:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div class="loader">
+    <div class="loader-box">
+        <div class="loader-logo">MUSKAN</div>
+        <p>BEAUTY • SALON</p>
+    </div>
+</div>
+
+<!-- PARTICLES -->
+
+<div class="particles">
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="nav">
+
+    <a href="#" class="logo">
+        MUSKAN
+        <span>BEAUTY SALON</span>
+    </a>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#booking" class="nav-btn">Book Now</a>
+    </div>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="small-title">
+                PREMIUM BEAUTY EXPERIENCE • BALLIA
+            </div>
+
+            <h1>
+                Your Look.<br>
+                Your <span>Story.</span>
+            </h1>
+
+            <p class="hero-description">
+                Welcome to Muskan — a modern premium salon in Ballia
+                where beauty, style and confidence come together.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#booking" class="btn btn-gold">
+                    Book Appointment →
+                </a>
+
+                <a href="#services" class="btn btn-outline">
+                    Explore Services
+                </a>
+
+            </div>
+
+            <div class="rating-card">
+
+                <div class="stars">★★★★★</div>
+
+                <div>
+                    <span class="rating-number">4.8</span>
+                    <span>/ 5</span>
+                </div>
+
+                <small>Based on 45 reviews</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+<div class="container">
+
+<div class="section-title">
+
+    <span>WHAT WE OFFER</span>
+
+    <h2>Signature Services</h2>
+
+    <p>
+        Professional beauty services designed to make you feel
+        confident, refreshed and ready for anything.
+    </p>
+
+</div>
+
+<div class="service-grid">
+
+<div class="service">
+    <div class="service-icon">✂️</div>
+    <h3>Hair Styling</h3>
+    <p>
+        Modern cuts, styling and personalised looks by
+        experienced stylists.
+    </p>
+    <div class="price">Starting ₹299</div>
+</div>
+
+<div class="service">
+    <div class="service-icon">💇</div>
+    <h3>Hair Color</h3>
+    <p>
+        Premium hair colouring and beautiful modern
+        colour transformations.
+    </p>
+    <div class="price">Starting ₹999</div>
+</div>
+
+<div class="service">
+    <div class="service-icon">✨</div>
+    <h3>Facial</h3>
+    <p>
+        Relaxing facial treatments for a fresh and
+        glowing appearance.
+    </p>
+    <div class="price">Starting ₹599</div>
+</div>
+
+<div class="service">
+    <div class="service-icon">💆</div>
+    <h3>Spa & Massage</h3>
+    <p>
+        Take a break with relaxing salon spa and
+        massage services.
+    </p>
+    <div class="price">Starting ₹699</div>
+</div>
+
+<div class="service">
+    <div class="service-icon">💅</div>
+    <h3>Manicure</h3>
+    <p>
+        Professional nail care and grooming for
+        a polished finish.
+    </p>
+    <div class="price">Starting ₹399</div>
+</div>
+
+<div class="service">
+    <div class="service-icon">👰</div>
+    <h3>Bridal Look</h3>
+    <p>
+        Complete bridal styling designed around
+        your special occasion.
+    </p>
+    <div class="price">Starting ₹4,999</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container about">
+
+    <div class="about-image"></div>
+
+    <div class="about-text">
+
+        <span>THE MUSKAN EXPERIENCE</span>
+
+        <h2>Beauty is an attitude.</h2>
+
+        <p>
+            Muskan brings modern salon culture to Ballia with
+            professional styling, premium beauty treatments and
+            a relaxing atmosphere.
+        </p>
+
+        <p style="margin-top:15px">
+            Our goal is simple — help every guest leave feeling
+            confident, refreshed and completely themselves.
+        </p>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>4.8★</h3>
+                <p>CLIENT RATING</p>
+            </div>
+
+            <div class="stat">
+                <h3>45+</h3>
+                <p>REVIEWS</p>
+            </div>
+
+            <div class="stat">
+                <h3>10+</h3>
+                <p>SERVICES</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+<div class="container">
+
+<div class="section-title">
+
+    <span>OUR WORLD</span>
+
+    <h2>Salon Gallery</h2>
+
+</div>
+
+<div class="gallery-grid">
+
+    <div class="gallery-item">
+        <img src="m1.webp" alt="Muskan Salon">
+    </div>
+
+    <div class="gallery-item">
+        <img src="m2.webp" alt="Muskan Salon">
+    </div>
+
+    <div class="gallery-item">
+        <img src="m3.webp" alt="Muskan Salon">
+    </div>
+
+    <div class="gallery-item">
+        <img src="m4.webp" alt="Muskan Salon">
+    </div>
+
+    <div class="gallery-item">
+        <img src="m5.webp" alt="Muskan Salon">
+    </div>
+
+    <div class="gallery-item">
+        <img src="m6.webp" alt="Muskan Salon">
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews">
+
+<div class="container">
+
+<div class="section-title">
+
+    <span>CLIENT LOVE</span>
+
+    <h2>Rated by Our Guests</h2>
+
+</div>
+
+<div class="review-box">
+
+    <div class="big-rating">4.8</div>
+
+    <div class="stars">★★★★★</div>
+
+    <p>
+        "Beautiful atmosphere, professional service and an amazing
+        experience. Muskan is definitely one of my favourite
+        salon experiences in Ballia."
+    </p>
+
+    <div class="review-count">
+        ★★★★★ &nbsp; 4.8 rating based on 45 reviews
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BOOKING -->
+
+<section class="booking" id="booking">
+
+<div class="container">
+
+<div class="section-title">
+
+    <span>RESERVE YOUR TIME</span>
+
+    <h2>Book an Appointment</h2>
+
+    <p>
+        Fill in your details and our team will contact you.
+    </p>
+
+</div>
+
+<div class="booking-container">
+
+<form onsubmit="bookAppointment(event)">
+
+<div class="form-grid">
+
+<input
+    class="input"
+    id="name"
+    type="text"
+    placeholder="Your Name"
+    required
+>
+
+<input
+    class="input"
+    id="phone"
+    type="tel"
+    placeholder="Phone Number"
+    required
+>
+
+<select class="input" id="service" required>
+
+    <option value="">Select Service</option>
+
+    <option>Hair Styling</option>
+    <option>Hair Color</option>
+    <option>Facial</option>
+    <option>Spa & Massage</option>
+    <option>Manicure</option>
+    <option>Bridal Look</option>
+
+</select>
+
+<input
+    class="input"
+    id="date"
+    type="date"
+    required
+>
+
+<textarea
+    class="input full"
+    id="message"
+    placeholder="Any special request?"
+></textarea>
+
+<div class="full">
+
+<button class="btn btn-gold" type="submit">
+    Confirm Appointment →
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container contact">
+
+<div class="contact-card">
+
+    <h3>Visit Muskan</h3>
+
+    <div class="contact-item">
+
+        <span>📍</span>
+
+        <div>
+            <strong>Location</strong>
+            Ballia, Uttar Pradesh, India
+        </div>
+
+    </div>
+
+    <div class="contact-item">
+
+        <span>📞</span>
+
+        <div>
+            <strong>Phone</strong>
+            +91 XXXXX XXXXX
+        </div>
+
+    </div>
+
+    <div class="contact-item">
+
+        <span>🕐</span>
+
+        <div>
+            <strong>Opening Hours</strong>
+            Mon – Sun · 9:00 AM – 8:00 PM
+        </div>
+
+    </div>
+
+    <a href="#booking" class="btn btn-gold">
+        Make Appointment
+    </a>
+
+</div>
+
+<div class="map">
+
+    <span>📍 Muskan • Ballia</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-logo">
+    MUSKAN
+</div>
+
+<p>
+    Premium Beauty Salon • Ballia, Uttar Pradesh
+</p>
+
+<p>
+    © 2026 Muskan. All Rights Reserved.
+</p>
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a
+    class="whatsapp"
+    href="https://wa.me/91XXXXXXXXXX"
+    target="_blank"
+    aria-label="WhatsApp"
+>
+    ☎
+</a>
+
+<!-- TOP -->
+
+<a class="top" href="#home">
+    ↑
+</a>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("active");
+
+}
+
+/* CLOSE MOBILE MENU */
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document
+        .getElementById("navLinks")
+        .classList.remove("active");
+
+    });
+
+});
+
+/* BOOKING */
+
+function bookAppointment(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const service =
+        document.getElementById("service").value;
+
+    const date =
+        document.getElementById("date").value;
+
+    const message =
+        document.getElementById("message").value;
+
+    /*
+      Replace 91XXXXXXXXXX with
+      the actual Muskan WhatsApp number.
+    */
+
+    const salonNumber = "91XXXXXXXXXX";
+
+    const text =
+        `Hello Muskan!%0A%0A` +
+        `I want to book an appointment.%0A%0A` +
+        `Name: ${encodeURIComponent(name)}%0A` +
+        `Phone: ${encodeURIComponent(phone)}%0A` +
+        `Service: ${encodeURIComponent(service)}%0A` +
+        `Date: ${encodeURIComponent(date)}%0A` +
+        `Request: ${encodeURIComponent(message)}`;
+
+    window.open(
+        `https://wa.me/${salonNumber}?text=${text}`,
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
